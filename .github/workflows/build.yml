@@ -11,13 +11,13 @@ jobs:
     steps:
       - uses: justintime50/composite-actions/bootstrap-python@v1
         with:
-          python-version: '3.14'
+          python-version: '3.15'
       - run: just install lint
   test:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        pythonversion: ['3.10', '3.11', '3.12', '3.13', '3.14']
+        pythonversion: ['3.10', '3.11', '3.12', '3.13', '3.14', '3.15']
     steps:
       - uses: justintime50/composite-actions/bootstrap-python@v1
         with:
@@ -29,7 +29,7 @@ jobs:
     steps:
       - uses: justintime50/composite-actions/bootstrap-python@v1
         with:
-          python-version: '3.14'
+          python-version: '3.15'
       - run: just install coverage
       - uses: codecov/codecov-action@v5
         with:
