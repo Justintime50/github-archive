@@ -27,6 +27,8 @@ pip3 install github-archive
 just install
 ```
 
+Homebrew is not supported: `PyGithub` pulls in `cryptography`, which requires building Rust (`maturin` and `openssl@3`) from source inside Homebrew's Python virtualenv and proved unreliable. Use `pip`, `pipx`, or `uv` instead to get prebuilt wheels from PyPI.
+
 ## Usage
 
 ```text
