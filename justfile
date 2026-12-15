@@ -9,7 +9,7 @@ bandit:
 
 # Builds the project in preparation for release
 build:
-    {{VIRTUAL_BIN}}/python -m build
+    uv build
 
 # Test the project and generate an HTML coverage report
 coverage:
