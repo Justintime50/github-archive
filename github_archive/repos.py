@@ -9,8 +9,6 @@ from concurrent.futures import (
 )
 from typing import (
     TYPE_CHECKING,
-    List,
-    Optional,
 )
 
 import woodchips
@@ -29,9 +27,9 @@ from github_archive.constants import (
 
 def iterate_repos_to_archive(
     github_archive: GithubArchive,
-    repos: List[Repository.Repository],
+    repos: list[Repository.Repository],
     operation: str,
-) -> List[Optional[str]]:
+) -> list[str | None]:
     """Iterate over each repository and start a thread after filtering based on the
     user input and attempt to archive it.
 
@@ -74,7 +72,7 @@ def iterate_repos_to_archive(
     return failed_repos
 
 
-def view_repos(repos: List[Repository.Repository]):
+def view_repos(repos: list[Repository.Repository]):
     """View a list of repos that will be cloned/pulled."""
     logger = woodchips.get(LOGGER_NAME)
 
@@ -83,7 +81,7 @@ def view_repos(repos: List[Repository.Repository]):
         logger.info(repo_name)
 
 
-def iterate_repos_to_fork(github_archive: GithubArchive, repos: List[Repository.Repository]) -> List[Optional[str]]:
+def iterate_repos_to_fork(github_archive: GithubArchive, repos: list[Repository.Repository]) -> list[str | None]:
     """Iterates through a list of repos and attempts to fork them."""
     pool = ThreadPoolExecutor(github_archive.threads)
     thread_list = []
@@ -111,13 +109,13 @@ def _fork_repo(repo: Repository.Repository):
     try:
         repo.create_fork()
         logger.info(f"{repo_name} forked!")
-    except Exception:
+    except Exception:  # noqa: BLE001
         logger.error(f"{repo_name} failed to fork!")
 
 
 def _archive_repo(
     github_archive: GithubArchive, repo: Repository.Repository, repo_path: str, operation: str
-) -> Optional[str]:
+) -> str | None:
     """Clone and pull repos based on the operation passed.
 
     We return the name of the repo if its git operation fails, otherwise return None.

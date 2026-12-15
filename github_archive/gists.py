@@ -9,8 +9,6 @@ from concurrent.futures import (
 )
 from typing import (
     TYPE_CHECKING,
-    List,
-    Optional,
 )
 
 import woodchips
@@ -29,9 +27,9 @@ from github_archive.constants import (
 
 def iterate_gists_to_archive(
     github_archive: GithubArchive,
-    gists: List[Gist.Gist],
+    gists: list[Gist.Gist],
     operation: str,
-) -> List[Optional[str]]:
+) -> list[str | None]:
     """Iterate over each gist and start a thread if it can be archived."""
     pool = ThreadPoolExecutor(github_archive.threads)
     thread_list = []
@@ -54,7 +52,7 @@ def iterate_gists_to_archive(
     return failed_gists
 
 
-def view_gists(gists: List[Gist.Gist]):
+def view_gists(gists: list[Gist.Gist]):
     """View a list of gists that will be cloned/pulled."""
     logger = woodchips.get(LOGGER_NAME)
 
@@ -63,7 +61,7 @@ def view_gists(gists: List[Gist.Gist]):
         logger.info(gist_id)
 
 
-def iterate_gists_to_fork(github_archive: GithubArchive, gists: List[Gist.Gist]) -> List[Optional[str]]:
+def iterate_gists_to_fork(github_archive: GithubArchive, gists: list[Gist.Gist]) -> list[str | None]:
     """Iterates through a list of gists and attempts to fork them."""
     pool = ThreadPoolExecutor(github_archive.threads)
     thread_list = []
@@ -91,11 +89,11 @@ def _fork_gist(gist: Gist.Gist):
     try:
         gist.create_fork()
         logger.info(f"{gist_id} forked!")
-    except Exception:
+    except Exception:  # noqa: BLE001
         logger.warning(f"{gist_id} failed to fork!")
 
 
-def _archive_gist(github_archive: GithubArchive, gist: Gist.Gist, gist_path: str, operation: str) -> Optional[str]:
+def _archive_gist(github_archive: GithubArchive, gist: Gist.Gist, gist_path: str, operation: str) -> str | None:
     """Clone and pull gists based on the operation passed.
 
     We return the name of the gist if its git operation fails, otherwise return None.
