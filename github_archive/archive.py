@@ -2,10 +2,6 @@ import os
 import shutil
 import stat
 from datetime import datetime
-from typing import (
-    List,
-    Union,
-)
 
 import woodchips
 from github import (
@@ -273,17 +269,17 @@ class GithubArchive:
         """Returns True if the authenticated user is in the list of users."""
         return self.authenticated_user.login.lower() in self.users
 
-    def get_all_git_assets(self, context: str) -> List[Union[Repository.Repository, Gist.Gist]]:
+    def get_all_git_assets(self, context: str) -> list[Repository.Repository | Gist.Gist]:
         """Retrieve a list of lists via API of git assets (repos, gists) of the
         specified owner(s) (users, orgs). Returns a flattened, sorted list of git assets.
         """
         logger = woodchips.get(LOGGER_NAME)
 
-        get_org_repos = lambda owner: self.github_instance.get_organization(owner).get_repos()  # noqa
-        get_personal_repos = lambda _: self.authenticated_user.get_repos(affiliation="owner")  # noqa
-        get_starred_repos = lambda owner: self.github_instance.get_user(owner).get_starred()  # noqa
-        get_user_gists = lambda owner: self.github_instance.get_user(owner).get_gists()  # noqa
-        get_user_repos = lambda owner: self.github_instance.get_user(owner).get_repos()  # noqa
+        get_org_repos = lambda owner: self.github_instance.get_organization(owner).get_repos()
+        get_personal_repos = lambda _: self.authenticated_user.get_repos(affiliation="owner")
+        get_starred_repos = lambda owner: self.github_instance.get_user(owner).get_starred()
+        get_user_gists = lambda owner: self.github_instance.get_user(owner).get_gists()
+        get_user_repos = lambda owner: self.github_instance.get_user(owner).get_repos()
 
         context_manager = {
             GIST_CONTEXT: [self.gists, get_user_gists, "gists"],
@@ -316,7 +312,7 @@ class GithubArchive:
 
         return final_sorted_list
 
-    def remove_failed_dirs(self, dirs_location: str, failed_dirs: List[str]):
+    def remove_failed_dirs(self, dirs_location: str, failed_dirs: list[str]):
         """Removes a directory if it fails a git operation due to
         timing out or other errors so it can be retried on the next run.
         """

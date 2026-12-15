@@ -156,7 +156,7 @@ class GithubArchiveCli:
             type=str,
             required=False,
             default=DEFAULT_BASE_URL,
-            help=(  # noqa
+            help=(
                 "The base URL of your GitHub instance (useful for enterprise users with custom hostnames). Default:"
                 f" {DEFAULT_BASE_URL}"
             ),
