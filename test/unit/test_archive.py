@@ -370,6 +370,8 @@ def test_get_all_user_repos(mock_get_user, mock_get_repos, mock_github_instance)
 
     github_archive.get_all_git_assets(USER_CONTEXT)
 
+    mock_get_user.call_count == len(users)
+    mock_get_repos.call_count == len(users)
     # TODO: Assert the list returned
 
 
@@ -384,6 +386,8 @@ def test_get_all_org_repos(mock_get_org, mock_get_repos, mock_github_instance):
 
     github_archive.get_all_git_assets(ORG_CONTEXT)
 
+    mock_get_org.call_count == len(orgs)
+    mock_get_repos.call_count == len(orgs)
     # TODO: Assert the list returned
 
 
@@ -398,6 +402,8 @@ def test_get_all_gists(mock_get_user, mock_get_gists, mock_github_instance):
 
     github_archive.get_all_git_assets(GIST_CONTEXT)
 
+    mock_get_user.call_count == len(gists)
+    mock_get_gists.call_count == len(gists)
     # TODO: Assert the list returned
 
 
