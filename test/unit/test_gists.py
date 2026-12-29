@@ -67,9 +67,10 @@ def test_archive_gist_timeout_exception(mock_logger, mock_subprocess, mock_git_a
     operation = CLONE_OPERATION
     message = f"Git operation timed out archiving {mock_git_asset.id}."
     github_archive = GithubArchive()
-    _archive_gist(github_archive, mock_git_asset, "mock/path", operation)
+    failed_gist = _archive_gist(github_archive, mock_git_asset, "mock/path", operation)
 
     mock_logger.assert_called_with(message)
+    assert failed_gist == mock_git_asset.id  # Gists are stored under their id so failed dirs can be removed
 
 
 @patch(
@@ -79,9 +80,10 @@ def test_archive_gist_timeout_exception(mock_logger, mock_subprocess, mock_git_a
 def test_archive_gist_called_process_error(mock_logger, mock_subprocess, mock_git_asset):
     operation = PULL_OPERATION
     github_archive = GithubArchive()
-    _archive_gist(github_archive, mock_git_asset, "github_archive", operation)
+    failed_gist = _archive_gist(github_archive, mock_git_asset, "github_archive", operation)
 
     mock_logger.assert_called()
+    assert failed_gist == mock_git_asset.id
 
 
 @patch("logging.Logger.info")

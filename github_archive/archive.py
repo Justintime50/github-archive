@@ -42,6 +42,11 @@ from github_archive.repos import (
 )
 
 
+def _split_comma_separated_list(value: str | None) -> list[str] | str:
+    """Splits a comma separated list into lowercase items with surrounding whitespace removed."""
+    return [item.strip() for item in value.lower().split(",")] if value else ""
+
+
 class GithubArchive:
     def __init__(
         self,
@@ -67,17 +72,17 @@ class GithubArchive:
     ):
         # Parameter variables
         self.token = token
-        self.users = users.lower().split(",") if users else ""
-        self.orgs = orgs.lower().split(",") if orgs else ""
-        self.gists = gists.lower().split(",") if gists else ""
-        self.stars = stars.lower().split(",") if stars else ""
+        self.users = _split_comma_separated_list(users)
+        self.orgs = _split_comma_separated_list(orgs)
+        self.gists = _split_comma_separated_list(gists)
+        self.stars = _split_comma_separated_list(stars)
         self.view = view
         self.clone = clone
         self.pull = pull
         self.fork = fork
-        self.include = include.lower().split(",") if include else ""
-        self.exclude = exclude.lower().split(",") if exclude else ""
-        self.languages = languages.lower().split(",") if languages else ""
+        self.include = _split_comma_separated_list(include)
+        self.exclude = _split_comma_separated_list(exclude)
+        self.languages = _split_comma_separated_list(languages)
         self.forks = forks
         self.location = os.path.expanduser(location)
         self.use_https = use_https

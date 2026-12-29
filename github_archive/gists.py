@@ -100,7 +100,7 @@ def _archive_gist(github_archive: GithubArchive, gist: Gist.Gist, gist_path: str
     """
     logger = woodchips.get(LOGGER_NAME)
     failed_gist = None
-    full_gist_id = os.path.join(gist.owner.login, gist.id)  # We use a path here to properly remove failed dirs
+    full_gist_id = os.path.join(gist.owner.login, gist.id)
 
     if (os.path.exists(gist_path) and operation == CLONE_OPERATION) or (
         not os.path.exists(gist_path) and operation == PULL_OPERATION
@@ -123,9 +123,9 @@ def _archive_gist(github_archive: GithubArchive, gist: Gist.Gist, gist_path: str
             logger.info(f"Gist: {full_gist_id} {operation} success!")
         except subprocess.TimeoutExpired:
             logger.error(f"Git operation timed out archiving {gist.id}.")
-            failed_gist = full_gist_id
+            failed_gist = gist.id
         except subprocess.CalledProcessError as error:
             logger.error(f"Failed to {operation} {gist.id}\n{error.output}")
-            failed_gist = full_gist_id
+            failed_gist = gist.id
 
     return failed_gist
