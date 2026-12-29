@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,15 +7,15 @@ name = "github-archive"
 description = "A powerful tool to concurrently clone, pull, or fork user and org repos and gists to create a GitHub archive."
 dynamic = ["version"]
 readme = "README.md"
-requires-python = ">=3.10"
-license = { text = "MIT" }
+requires-python = ">=3.11"
+license = "MIT"
 authors = [{ name = "Justintime50" }]
 urls = { Homepage = "http://github.com/justintime50/github-archive" }
 scripts = { github-archive = "github_archive.cli:main" }
-dependencies = ["PyGithub == 2.9.*", "woodchips == 2.*"]
+dependencies = ["PyGithub == 2.11.*", "woodchips == 2.*"]
 optional-dependencies = { dev = [
     "bandit == 1.9.*",
-    "mypy == 2.4.*",
+    "mypy == 2.5.*",
     "pytest == 9.*",
     "pytest-cov == 7.*",
     "ruff == 0.17.*",
@@ -25,7 +25,7 @@ optional-dependencies = { dev = [
 version = { attr = "github_archive._version.__version__" }
 
 [tool.setuptools.packages.find]
-exclude = ["test"]
+exclude = ["test", "test.*"]
 
 [tool.setuptools.package-data]
 github_archive = ["py.typed"]
