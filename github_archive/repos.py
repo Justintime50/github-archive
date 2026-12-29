@@ -49,8 +49,8 @@ def iterate_repos_to_archive(
                 and not github_archive.exclude
             )
             or (not github_archive.languages and not github_archive.include and not github_archive.exclude)
-            or (github_archive.include and repo.name in github_archive.include)
-            or (github_archive.exclude and repo.name not in github_archive.exclude)
+            or (github_archive.include and repo.name.lower() in github_archive.include)
+            or (github_archive.exclude and repo.name.lower() not in github_archive.exclude)
         ):
             repo_owner_username = repo.owner.login.lower()
             repo_path = os.path.join(github_archive.location, "repos", repo_owner_username, repo.name)

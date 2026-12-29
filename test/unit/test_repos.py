@@ -52,12 +52,13 @@ def test_iterate_repos_matching_authed_username(mock_archive_repo, mock_github_i
 @patch("github_archive.repos._archive_repo")
 def test_iterate_repos_include_list(mock_archive_repo, mock_github_instance, mock_git_asset):
     """Tests that we iterate repos that are on the include list."""
+    mock_git_asset.name = "Mock-Asset-Name"
     mock_non_include_asset = copy.deepcopy(mock_git_asset)
     mock_non_include_asset.name = "not-the-name"
     repos = [mock_git_asset, mock_non_include_asset]
     github_archive = GithubArchive(
         users="mock_username",
-        include="mock-asset-name",
+        include="mock-asset-name, other-repo",
     )
 
     iterate_repos_to_archive(github_archive, repos, CLONE_OPERATION)
@@ -69,12 +70,13 @@ def test_iterate_repos_include_list(mock_archive_repo, mock_github_instance, moc
 @patch("github_archive.repos._archive_repo")
 def test_iterate_repos_exclude_list(mock_archive_repo, mock_github_instance, mock_git_asset):
     """Tests that we do not iterate repos that are on the exclude list."""
+    mock_git_asset.name = "Mock-Asset-Name"
     mock_non_exclude_asset = copy.deepcopy(mock_git_asset)
     mock_non_exclude_asset.name = "not-the-name"
     repos = [mock_git_asset, mock_non_exclude_asset]
     github_archive = GithubArchive(
         users="mock_username",
-        exclude="mock-asset-name",
+        exclude="mock-asset-name, other-repo",
     )
 
     iterate_repos_to_archive(github_archive, repos, CLONE_OPERATION)

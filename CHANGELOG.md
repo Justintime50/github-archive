@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## v8.0.0 (2026-12-28)
+
+- BREAKING: Drops support for Python 3.10
+- Fixes `--include` and `--exclude` not matching repo names with uppercase letters
+- Fixes comma separated lists keeping surrounding whitespace, which broke lookups and filters
+- Fixes failed gist directories not being removed so they can be retried on the next run
+- Excludes tests from built wheels
+- Migrates license metadata to an SPDX expression
+- Bumps PyGithub to 2.11.x, mypy to 2.5 and the Codecov GitHub Action to v7
+- Fixes README typos and the local development command path
+
 ## v7.0.5 (2026-03-27)
 
 - Bumps PyGithub back to 2.9.x
