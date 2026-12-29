@@ -74,7 +74,7 @@ You can run a command similar to `github-archive --users justintime50 --clone` w
 
 #### SSH
 
-To allow the script to run continuosly without requiring passwords for every repo, you can add your SSH passphrase to the SSH agent:
+To allow the script to run continuously without requiring passwords for every repo, you can add your SSH passphrase to the SSH agent:
 
 ```bash
 # This assumes you've saved your SSH keys to the default location
@@ -91,7 +91,7 @@ You can then run a command similar to `github-archive --users justintime50 --clo
 
 ### Notes
 
-**Access**: GitHub Archive can only clone or pull git assets that the authenticated user has access to. This means that private repos from another user or org that you don't have access to will not be able to be cloned or pulled. Additionally without using a token and SSH/CGM, you will not be able to interact with private git assets.
+**Access**: GitHub Archive can only clone or pull git assets that the authenticated user has access to. This means that private repos from another user or org that you don't have access to will not be able to be cloned or pulled. Additionally without using a token and SSH/GCM, you will not be able to interact with private git assets.
 
 **Merge Conflicts:** Be aware that using GitHub Archive could lead to merge conflicts if you do not commit or stash your changes if using these repos as active development repos instead of simply an archive or one-time clone.
 
@@ -102,5 +102,5 @@ You can then run a command similar to `github-archive --users justintime50 --clo
 just --list
 
 # Run the tool locally
-venv/bin/python github_archive/cli.py --help
+.venv/bin/python github_archive/cli.py --help
 ```
