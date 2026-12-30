@@ -12,7 +12,7 @@ license = "MIT"
 authors = [{ name = "Justintime50" }]
 urls = { Homepage = "http://github.com/justintime50/github-archive" }
 scripts = { github-archive = "github_archive.cli:main" }
-dependencies = ["PyGithub == 2.11.*", "woodchips == 2.*"]
+dependencies = ["PyGithub == 2.11.*", "woodchips == 3.*"]
 optional-dependencies = { dev = [
     "bandit == 1.9.*",
     "mypy == 2.5.*",
