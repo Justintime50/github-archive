@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## v8.0.1 (2026-12-29)
+
+- Bumps `woodchips` to 3.x
+
 ## v8.0.0 (2026-12-28)
 
 - BREAKING: Drops support for Python 3.10
